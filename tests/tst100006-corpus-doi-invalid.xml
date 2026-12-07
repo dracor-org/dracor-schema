@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A corpus.xml with problematic DOIs. There should be warnings for the DOI
+  given as a URL, for more than one DOI and for the uppercase @type "DOI".
+-->
+<teiHeader xmlns="http://www.tei-c.org/ns/1.0">
+  <fileDesc>
+    <titleStmt>
+      <title>Test Drama Corpus</title>
+    </titleStmt>
+    <publicationStmt>
+      <publisher>DraCor</publisher>
+      <idno>test</idno>
+      <ref type="repo" target="https://github.com/dracor-org/testdracor"/>
+      <!-- Warning: DOI given as URL -->
+      <idno type="doi">https://doi.org/10.5281/zenodo.24313492</idno>
+      <!-- Warning: more than one DOI -->
+      <idno type="doi">10.5281/zenodo.24313493</idno>
+      <!-- Warning: uppercase @type -->
+      <idno type="DOI">10.5281/zenodo.24313492</idno>
+      <availability status="free">
+        <licence target="https://creativecommons.org/publicdomain/zero/1.0/">
+          Public Domain
+        </licence>
+      </availability>
+    </publicationStmt>
+    <sourceDesc>
+      <p>Various DraCor corpora</p>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <projectDesc>
+    <p>
+      This corpus is for testing purposes only. It features a handful of
+      plays in different languages.
+    </p>
+    </projectDesc>
+  </encodingDesc>
+  <!--
+    The revisionDesc determines the status of the corpus in the DraCor
+    registry. See https://github.com/dracor-org/dracor-registry#status.
+  -->
+  <revisionDesc status="draft">
+    <change when="2018-12-12" status="proposed"/>
+    <change when="2020-07-17" status="draft"/>
+  </revisionDesc>
+</teiHeader>

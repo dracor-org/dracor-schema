@@ -191,7 +191,7 @@
           <ref target="https://github.com/dracor-org/newdracor">dracor-org/newdracor</ref>
           template can be used to set up those files initially. By default it
           comes with a
-          <ref target="https://creativecommons.org/share-your-work/public-domain/cc0/">Creative
+          <ref target="https://creativecommons.org/publicdomain/zero/1.0/">Creative
           Commons Zero v1.0 Universal</ref> Corpus maintainers may change this
           to a licence more appropriate for their project. The template also
           sets up a validation workflow using the
@@ -229,7 +229,7 @@
                   <idno>ger</idno>
                   <ref type="repo" target="https://github.com/dracor-org/gerdracor"/>
                   <availability>
-                    <licence target="https://creativecommons.org/share-your-work/public-domain/cc0/">CC0</licence>
+                    <licence target="https://creativecommons.org/publicdomain/zero/1.0/">CC0</licence>
                   </availability>
                 </publicationStmt>
                 <sourceDesc>
@@ -298,6 +298,75 @@
             converts existing <code>corpus.xml</code> files to use
             <gi>teiHeader</gi> as root element.
           </p>
+          <div xml:id="section-corpus-xml-doi">
+            <head>Corpus DOI</head>
+            <p>
+              If a corpus is archived, e.g. on Zenodo through its GitHub
+              integration, its DOI should be recorded in an <gi>idno</gi> with
+              <att>type</att> <val>doi</val> inside the
+              <gi>publicationStmt</gi> (see Feature
+              <ref target="#corpus_doi">corpus_doi</ref>). The DOI is given
+              without the <code>https://doi.org/</code> prefix.
+            </p>
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+              <publicationStmt>
+                <publisher>DraCor</publisher>
+                <idno>gersh</idno>
+                <ref type="repo" target="https://github.com/dracor-org/gershdracor"/>
+                <idno type="doi">10.5281/zenodo.24313492</idno>
+                <!-- ... -->
+              </publicationStmt>
+            </egXML>
+            <p>
+              This must be the <emph>concept DOI</emph>, which represents all
+              versions of the corpus and always resolves to the latest one. On
+              Zenodo it is shown in the <q>Cite all versions</q> box of a
+              record. The DOI of an individual version is only created when a
+              release is archived. Since the <code>corpus.xml</code> is part of
+              what gets archived, it can never contain the DOI of its own
+              release.
+            </p>
+            <p>
+              The concept DOI is also only created once the first release has
+              been archived. To have it included in the first regular release
+              of a new corpus, a release candidate (e.g.
+              <code>1.0.0-rc.1</code>) can be published first. For a corpus
+              that has already been released, the DOI can be added in a
+              metadata-only patch release.
+            </p>
+          </div>
+          <div xml:id="section-corpus-xml-language">
+            <head>Corpus Language</head>
+            <p>
+              Optionally, the language or languages of a corpus can be declared
+              with <gi>langUsage</gi> in the <gi>profileDesc</gi>, with one
+              <gi>language</gi> element per language and its
+              <ref target="https://www.rfc-editor.org/info/bcp47">BCP 47</ref>
+              tag in the <att>ident</att> attribute, using the same tags as in
+              the <att>xml:lang</att> of the plays.
+            </p>
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+              <profileDesc>
+                <langUsage>
+                  <language ident="de">German</language>
+                </langUsage>
+              </profileDesc>
+            </egXML>
+            <p>
+              A corpus may involve more than one language, for instance when
+              the editorial texts are in a different language than the plays,
+              or when plays contain passages in other languages (see
+              <ref target="#section-language-mix">Mix of Languages in
+              Text</ref>). The <att>usage</att> attribute can be used to give
+              the approximate share of each language in percent.
+            </p>
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+              <langUsage>
+                <language ident="da-no" usage="95">Dano-Norwegian</language>
+                <language ident="no" usage="5">Norwegian</language>
+              </langUsage>
+            </egXML>
+          </div>
         </div>
         <div xml:id="section-corpus-status">
           <head>Corpus Status</head>
@@ -1840,7 +1909,7 @@
                 for unknown speakers, see
                 https://github.com/dracor-org/dracor-schema/issues/106
               -->
-              <div>
+              <div xml:id="section-language-mix">
                 <head>Mix of Languages in Text</head>
                 <p>
                   A play may feature words, speeches or entire scenes in a
@@ -2344,6 +2413,19 @@
                 Identifier/URL of a licence. The value is extracted from the
                 attribute <att>target</att> of the element <gi>licence</gi> in
                 the "corpus.xml" file.
+              </p>
+            </div>
+            <div xml:id="corpus_doi">
+              <head>Corpus DOI</head>
+              <p>
+                Feature <idno type="feature-no">C21</idno>
+                <idno type="feature-id">corpus_doi</idno>:
+                Concept DOI of a corpus, i.e. the DOI representing all archived
+                versions of the corpus, e.g. "10.5281/zenodo.24313492". The
+                value is the content of the element <gi>idno</gi> with the
+                value <val>doi</val> of the attribute <att>type</att> in the
+                <gi>publicationStmt</gi> of the "corpus.xml" file (see
+                <ref target="#section-corpus-xml-doi">Corpus DOI</ref>).
               </p>
             </div>
             <div xml:id="corpus_num_of_plays">
@@ -5160,6 +5242,13 @@
                     <gloss>Repository URL</gloss>
                     <desc>URL of the (GitHub) Repository of a Corpus</desc>
                   </valItem>
+                  <valItem ident="doi">
+                    <gloss>DOI</gloss>
+                    <desc>
+                      Digital Object Identifier. In corpus.xml, the concept DOI
+                      of the corpus (see <ref target="#corpus_doi">corpus_doi</ref>).
+                    </desc>
+                  </valItem>
                 </valList>
               </attDef>
             </attList>
@@ -5467,6 +5556,23 @@
 
           <!-- licence -->
           <elementSpec ident="licence" module="header" mode="change">
+            <constraintSpec ident="licence_cc0_url" scheme="schematron">
+              <desc>
+                The CC0 licence should be referenced by the URL of the licence
+                deed, not by the outdated Creative Commons pages that used to
+                be linked to.
+              </desc>
+              <constraint>
+                <sch:rule context="tei:licence[@target]" role="warning">
+                  <sch:report test="matches(@target, '^https?://creativecommons\.org/(share-your-work/)?public-domain/cc0/?$')">
+                    The URL "<sch:value-of select="@target"/>" does not point
+                    to the CC0 licence. Use
+                    "https://creativecommons.org/publicdomain/zero/1.0/"
+                    instead.
+                  </sch:report>
+                </sch:rule>
+              </constraint>
+            </constraintSpec>
             <constraintSpec ident="licence_target_url" scheme="schematron">
               <desc>
                 Licence information should refer to a licence document with the
@@ -6207,6 +6313,43 @@
                     The corpus.xml should specify the GitHub repository of the
                     corpus in the @target attribute of a &lt;ref&gt; element of
                     @type "repo".
+                  </sch:assert>
+                </sch:rule>
+              </constraint>
+            </constraintSpec>
+            <constraintSpec ident="corpus_xml_doi"
+              scheme="schematron" mode="add" corresp="#corpus_doi">
+              <desc>
+                The DOI of a corpus (see Feature
+                <ref target="#corpus_doi">corpus_doi</ref>) is given in
+                corpus.xml in a single <gi>idno</gi> with <att>type</att>
+                <val>doi</val> inside <gi>publicationStmt</gi>. It holds the bare
+                concept DOI without the <code>https://doi.org/</code> prefix.
+              </desc>
+              <constraint>
+                <sch:rule
+                  context="tei:teiHeader[not(parent::tei:TEI)]/tei:fileDesc/tei:publicationStmt"
+                  see="https://dracor.org/doc/odd#section-corpus-xml-doi"
+                  role="warning"
+                >
+                  <sch:assert test="count(tei:idno[@type eq 'doi']) le 1">
+                    The corpus.xml should specify only one DOI, the concept DOI
+                    of the corpus.
+                  </sch:assert>
+                  <sch:report test="tei:idno[@type eq 'DOI']">
+                    Use the lowercase value "doi" for the @type of the
+                    &lt;idno&gt; holding the corpus DOI.
+                  </sch:report>
+                </sch:rule>
+                <sch:rule
+                  context="tei:teiHeader[not(parent::tei:TEI)]/tei:fileDesc/tei:publicationStmt/tei:idno[@type eq 'doi']"
+                  see="https://dracor.org/doc/odd#section-corpus-xml-doi"
+                  role="warning"
+                >
+                  <sch:assert test="matches(normalize-space(.), '^10\.\d{4,9}/\S+$')">
+                    The corpus DOI should be given as a bare DOI without the
+                    "https://doi.org/" prefix, e.g.
+                    &lt;idno type="doi"&gt;10.5281/zenodo.24313492&lt;/idno&gt;.
                   </sch:assert>
                 </sch:rule>
               </constraint>
@@ -6981,6 +7124,7 @@
           <!-- C18  corpus_num_of_word_tokens_in_stage -->
           <!-- C19  corpus_metrics_date_updated -->
           <!-- C20  corpus_play_objects -->
+          <!-- C21  corpus_doi -->
 
           <!-- Feature Checks: Play Features -->
           <!-- P1  play_corpus_name -->
@@ -7341,6 +7485,10 @@
             <row>
               <cell>C20</cell>
               <cell>corpus_play_objects</cell>
+            </row>
+            <row>
+              <cell>C21</cell>
+              <cell>corpus_doi</cell>
             </row>
           </table>
         </div>

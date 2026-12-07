@@ -46,3 +46,10 @@ jobs:
             -d tests/tst100000-corpus.xml \
             -s dist/dracor.sch \
             -o /tmp/svrl-corpus.xml
+
+      - name: Run Schematron against corpus test file with DOI and language
+        run: |
+          java -jar schxslt-cli.jar \
+            -d tests/tst100005-corpus-doi-language.xml \
+            -s dist/dracor.sch \
+            -o /tmp/svrl-corpus-doi.xml

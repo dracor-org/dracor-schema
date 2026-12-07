@@ -3,6 +3,9 @@
   Transform teiCorpus or dracorCorpus to teiHeader as root of corpus.xml
   https://github.com/dracor-org/dracor-schema/issues/108
   https://github.com/dracor-org/dracor-schema/issues/212
+
+  Also replaces outdated CC0 licence URLs (in corpus.xml and plays)
+  https://github.com/dracor-org/dracor-schema/issues/213
 -->
 <xsl:stylesheet
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -66,6 +69,10 @@
 
   <xsl:template match="tei:idno[@type='repo'][not(/tei:TEI)]">
     <ref type="repo" target="{text()}"/>
+  </xsl:template>
+
+  <xsl:template match="tei:licence/@target[matches(., '^https?://creativecommons\.org/(share-your-work/)?public-domain/cc0/?$')]">
+    <xsl:attribute name="target">https://creativecommons.org/publicdomain/zero/1.0/</xsl:attribute>
   </xsl:template>
 
   <xsl:template match="@*|*|processing-instruction()|comment()|node()">
