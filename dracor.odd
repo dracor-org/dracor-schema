@@ -296,6 +296,42 @@
             converts existing <code>corpus.xml</code> files to use
             <gi>teiHeader</gi> as root element.
           </p>
+          <div xml:id="section-corpus-xml-editors">
+            <head>Editors and Contributors</head>
+            <p>
+              The maintainers of a corpus are listed as <gi>editor</gi>
+              elements in the <gi>titleStmt</gi>. The <att>ref</att> attribute
+              should point to an identifier of the person, preferably their
+              ORCID. With the attributes <att>from</att> and <att>to</att> the
+              period of their involvement can be recorded. Former maintainers
+              should not be removed but keep their entry with a <att>to</att>
+              date, so that the <code>corpus.xml</code> documents the
+              maintenance history of the corpus.
+            </p>
+            <p>
+              Further people who contributed to the corpus, e.g. by encoding
+              plays, can be listed in <gi>respStmt</gi> elements, each with a
+              <gi>resp</gi> describing the kind of contribution.
+            </p>
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+              <titleStmt>
+                <title>German Drama Corpus</title>
+                <editor ref="https://orcid.org/0000-0003-2419-6629" from="2017">Frank Fischer</editor>
+                <editor ref="https://orcid.org/0000-0002-1421-4320" from="2017">Peer Trilcke</editor>
+                <respStmt>
+                  <resp>Encoding</resp>
+                  <name>Jane Doe</name>
+                  <name>John Doe</name>
+                </respStmt>
+              </titleStmt>
+            </egXML>
+            <p>
+              This is the place for structured information on the people
+              responsible for a corpus. The <gi>projectDesc</gi> (see Feature
+              <ref target="#corpus_description">corpus_description</ref>) may
+              mention them as well, but only as free text.
+            </p>
+          </div>
           <div xml:id="section-corpus-xml-doi">
             <head>Corpus DOI</head>
             <p>
@@ -333,6 +369,44 @@
               metadata-only patch release.
             </p>
           </div>
+          <div xml:id="section-corpus-xml-strategy">
+            <head>Corpus Strategy</head>
+            <p>
+              Optionally, but recommended, the <gi>encodingDesc</gi> can
+              document the strategy behind a corpus in addition to the
+              <gi>projectDesc</gi>. An <gi>editorialDecl</gi> describes the
+              criteria for including plays in the corpus and plans for its
+              future development. A <gi>samplingDecl</gi> describes how the
+              plays were selected and what kind of corpus this results in.
+            </p>
+            <p>
+              For the selection criteria we suggest one of the terms
+              <term>opportunistic</term>, <term>complete</term>,
+              <term>representative</term> or <term>balanced</term>, and for the
+              corpus type either <term>generic</term> (plays of a certain
+              language, period or region in general) or <term>specific</term>
+              (e.g. the works of a single author or a particular genre). The
+              terms can be accompanied by an explanation in prose.
+            </p>
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+              <encodingDesc>
+                <projectDesc>
+                  <!-- ... -->
+                </projectDesc>
+                <editorialDecl>
+                  <p>
+                    The corpus includes all plays of the period for which a
+                    reliable transcription is available. Further plays are
+                    added as new transcriptions become available.
+                  </p>
+                </editorialDecl>
+                <samplingDecl>
+                  <p>Selection criteria: <term>opportunistic</term></p>
+                  <p>Corpus type: <term>generic</term></p>
+                </samplingDecl>
+              </encodingDesc>
+            </egXML>
+          </div>
           <div xml:id="section-corpus-xml-language">
             <head>Corpus Language</head>
             <p>
@@ -364,6 +438,15 @@
                 <language ident="no" usage="5">Norwegian</language>
               </langUsage>
             </egXML>
+          </div>
+          <div xml:id="section-corpus-xml-example">
+            <head>Complete Example</head>
+            <p>
+              A <code>corpus.xml</code> using all of the recommended metadata
+              described above can be found in the test files of the DraCor
+              Schema:
+              <ref target="https://github.com/dracor-org/dracor-schema/blob/main/tests/tst100001-corpus-extended.xml">tst100001-corpus-extended.xml</ref>.
+            </p>
           </div>
         </div>
         <div xml:id="section-corpus-status">
@@ -425,6 +508,16 @@
               <change when="2025-10-05" status="proposed"/>
             </revisionDesc>
           </egXML>
+          <p>
+            In the <code>corpus.xml</code>, the <gi>revisionDesc</gi> is
+            reserved for the status of the corpus. It should not be used as a
+            changelog. Changes to the corpus are recorded in the git history of
+            its repository, and releases are documented as GitHub releases
+            (and, where applicable, their archived versions with DOIs, see
+            <ref target="#section-corpus-xml-doi">Corpus DOI</ref>). Every
+            <gi>change</gi> in the <code>corpus.xml</code> should therefore
+            carry a <att>status</att> and no further content.
+          </p>
         </div>
       </div>
 
@@ -6741,6 +6834,8 @@
               now to avoid noise from milestone-only lines; they may be added
               later.  <gi>desc</gi> is also excluded because it is required
               inside <gi>event</gi> where an empty value is acceptable.
+              A <gi>change</gi> in corpus.xml is not flagged because there it
+              records a status change without any content.
             -->
             <constraintSpec ident="no_empty_content_bearing_elements"
                             scheme="schematron" mode="add" type="encoding-hint">
@@ -6758,7 +6853,9 @@
                                  | tei:roleDesc | tei:castItem | tei:rs
                                  | tei:note | tei:keywords | tei:emph
                                  | tei:foreign | tei:argument | tei:epigraph
-                                 | tei:dateline | tei:change | tei:edition
+                                 | tei:dateline
+                                 | tei:change[not(ancestor::tei:teiHeader[not(parent::tei:TEI)])]
+                                 | tei:edition
                                  | tei:stage | tei:idno | tei:bibl"
                           role="warning">
                   <sch:report test="not(normalize-space(.)) and not(*)">
@@ -6849,6 +6946,26 @@
                   <sch:assert test="tei:fileDesc/tei:publicationStmt/tei:availability/tei:licence[normalize-space()]">
                     The corpus.xml should name the licence of the corpus in a
                     &lt;licence&gt; element inside &lt;availability&gt;.
+                  </sch:assert>
+                </sch:rule>
+              </constraint>
+            </constraintSpec>
+            <constraintSpec ident="corpus_xml_revision_status" scheme="schematron"
+              mode="add">
+              <desc>
+                In corpus.xml, the <gi>revisionDesc</gi> only records the
+                status of the corpus. Each <gi>change</gi> should carry a
+                <att>status</att>; it is not meant to be used as a changelog.
+              </desc>
+              <constraint>
+                <sch:rule context="tei:teiHeader[not(parent::tei:TEI)]/tei:revisionDesc/tei:change"
+                  see="https://dracor.org/doc/odd#section-corpus-status"
+                  role="warning"
+                >
+                  <sch:assert test="@status">
+                    A &lt;change&gt; in the corpus.xml should record a status
+                    change of the corpus in its @status attribute. Use the git
+                    history of the repository to document other changes.
                   </sch:assert>
                 </sch:rule>
               </constraint>
