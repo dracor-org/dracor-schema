@@ -6834,8 +6834,8 @@
               now to avoid noise from milestone-only lines; they may be added
               later.  <gi>desc</gi> is also excluded because it is required
               inside <gi>event</gi> where an empty value is acceptable.
-              A <gi>change</gi> with a <att>status</att> is not flagged because
-              in corpus.xml it records a status change without any content.
+              A <gi>change</gi> in corpus.xml is not flagged because there it
+              records a status change without any content.
             -->
             <constraintSpec ident="no_empty_content_bearing_elements"
                             scheme="schematron" mode="add" type="encoding-hint">
@@ -6853,7 +6853,9 @@
                                  | tei:roleDesc | tei:castItem | tei:rs
                                  | tei:note | tei:keywords | tei:emph
                                  | tei:foreign | tei:argument | tei:epigraph
-                                 | tei:dateline | tei:change[not(@status)] | tei:edition
+                                 | tei:dateline
+                                 | tei:change[not(ancestor::tei:teiHeader[not(parent::tei:TEI)])]
+                                 | tei:edition
                                  | tei:stage | tei:idno | tei:bibl"
                           role="warning">
                   <sch:report test="not(normalize-space(.)) and not(*)">
