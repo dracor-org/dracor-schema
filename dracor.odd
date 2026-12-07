@@ -189,12 +189,10 @@
         <p>
           When creating a new corpus repository on GitHub the
           <ref target="https://github.com/dracor-org/newdracor">dracor-org/newdracor</ref>
-          template can be used to set up those files initially. By default it
-          comes with a
-          <ref target="https://creativecommons.org/publicdomain/zero/1.0/">Creative
-          Commons Zero v1.0 Universal</ref> Corpus maintainers may change this
-          to a licence more appropriate for their project. The template also
-          sets up a validation workflow using the
+          template can be used to set up those files initially. It does not
+          come with a default licence; corpus maintainers choose the licence
+          appropriate for their project in the release workflow of the
+          template. The template also sets up a validation workflow using the
           <ref target="https://github.com/dracor-org/dracor-validate-action">DraCor
           Validate Action</ref>.
         </p>
