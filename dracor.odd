@@ -681,16 +681,16 @@
           <head>Basic Structure</head>
           <p>
             The basic structure of a DraCor file requires a <gi>TEI</gi> root
-            element providing the DraCor ID and language of the play, a
+            element providing the DraCor ID of the play, a
             <gi>teiHeader</gi>, containing metadata on the play, and a
-            <gi>text</gi> with the actual text. The structure of the final XML
-            file should therefore look like this:
+            <gi>text</gi> with the actual text and its language. The structure
+            of the final XML file should therefore look like this:
             <egXML xmlns="http://www.tei-c.org/ns/Examples">
-              <TEI xml:id="..." xml:lang="..">
+              <TEI xml:id="...">
                 <teiHeader>
                   <!-- contains metadata -->
                 </teiHeader>
-                <text>
+                <text xml:lang="...">
                   <!--
                     the ‘actual’ text: mandatory, if there is no <facsimile>
                     and/or <sourceDoc>
@@ -750,42 +750,77 @@
           <head>Root Element</head>
           <p>
             The root TEI element, apart from declaring the namespace, must
-            provide the following basic information for the encoded play:
-            <list>
-              <item>
-                <label>DraCor ID (<att>xml:id</att>)</label>:
-                <gloss>
-                  This ID needs to be unique throughout the DraCor ecosystem and
-                  should consist of the corpus name followed by a six-digit
-                  zero-padded number, e.g. <val>ita000056</val>.
-                </gloss>
-              </item>
-              <item>
-                <label>Language (<att>xml:lang</att>)</label>:
-                <gloss>
-                  The language of the play should be specified as the
-                  <ref target="https://tools.ietf.org/html/bcp47">BCP 47</ref>
-                  compliant “language tag” which is basically the shortest
-                  ISO-639 code, i.e. usually the 2-letter code, or, where none
-                  has been assigned, the appropriate 3-letter one.
-                  <note place="bottom">
-                    Also see the section
-                    <ref target="https://www.tei-c.org/release/doc/tei-p5-doc/de/html/CH.html#CHSH">Language
-                    identification</ref> of the TEI Guidelines.
-                  </note>
-                </gloss>
-              </item>
-            </list>
+            provide the DraCor ID of the encoded play in the attribute
+            <att>xml:id</att>. This ID needs to be unique throughout the DraCor
+            ecosystem and should consist of the corpus name followed by a
+            six-digit zero-padded number, e.g. <val>ita000056</val>.
             <egXML xmlns="http://www.tei-c.org/ns/Examples">
-              <TEI xml:id="ger0000001" xml:lang="de">
+              <TEI xml:id="ger000001">
                 <!-- ... -->
               </TEI>
             </egXML>
+          </p>
+        </div>
+
+        <div xml:id="section-play-language">
+          <head>Language of the Play</head>
+          <p>
+            The language of a play should be specified as a
+            <ref target="https://www.rfc-editor.org/info/bcp47">BCP 47</ref>
+            compliant “language tag” which is basically the shortest ISO-639
+            code, i.e. usually the 2-letter code, or, where none has been
+            assigned, the appropriate 3-letter one.
+            <note place="bottom">
+              Also see the section
+              <ref target="https://www.tei-c.org/release/doc/tei-p5-doc/en/html/CH.html#CHSH">Language
+              identification</ref> of the TEI Guidelines.
+            </note>
+          </p>
+          <p>
+            The recommended way to declare the language of a play is the
+            <att>xml:lang</att> attribute on the <gi>text</gi> element. It
+            applies to the whole text of the play, including <gi>front</gi> and
+            <gi>back</gi>, but not to the <gi>teiHeader</gi>, which is often
+            written in a different language, mostly English.
             <egXML xmlns="http://www.tei-c.org/ns/Examples">
-              <TEI xml:id="als000023" xml:lang="gsw">
-                <!-- ... -->
+              <TEI xml:id="ger000001">
+                <teiHeader>
+                  <!-- ... -->
+                </teiHeader>
+                <text xml:lang="de">
+                  <!-- ... -->
+                </text>
               </TEI>
             </egXML>
+          </p>
+          <p>
+            Alternatively, the language can be declared with
+            <gi>langUsage</gi> in the <gi>profileDesc</gi> of the
+            <gi>teiHeader</gi>, in the same way as the language of a corpus
+            (see <ref target="#section-corpus-xml-language">Corpus
+            Language</ref>). The first <gi>language</gi> element is taken as
+            the main language of the play.
+            <egXML xmlns="http://www.tei-c.org/ns/Examples">
+              <profileDesc>
+                <langUsage>
+                  <language ident="gsw">Swiss German</language>
+                </langUsage>
+                <!-- ... -->
+              </profileDesc>
+            </egXML>
+          </p>
+          <p>
+            The language of a play is determined by the <att>xml:lang</att>
+            of its <gi>body</gi> element or, if <gi>body</gi> has no such
+            attribute, of its closest ancestor element that has one. Only if
+            none of them has an <att>xml:lang</att> the <att>ident</att> of
+            the first <gi>language</gi> in <gi>langUsage</gi> is used. This
+            means that an <att>xml:lang</att> on the root <gi>TEI</gi> element,
+            as found in many existing DraCor files, also declares the language
+            of the play. For new files this is not recommended, however, since
+            it also applies to the <gi>teiHeader</gi>. Passages of a play in
+            other languages are covered in
+            <ref target="#section-language-mix">Mix of Languages in Text</ref>.
           </p>
         </div>
 
@@ -2760,7 +2795,7 @@
                 Feature <idno type="feature-no">P5</idno>
                 <idno type="feature-id">play_title</idno>:
                 (Main) title of the play. Normally, the title is in the language
-                of the corpus. The respective function extracts the text of the
+                of the play. The respective function extracts the text of the
                 first element <gi>title</gi> in the <gi>titleStmt</gi> in the
                 <gi>teiHeader</gi>.
               </p>
@@ -2773,7 +2808,7 @@
                 Subtitle of the play.
               </p>
               <p>
-                Normally, the subtitle is in the language of the corpus. The
+                Normally, the subtitle is in the language of the play. The
                 respective function extracts the text of the first element
                 <gi>title</gi> in <gi>titleStmt</gi> in the <gi>teiHeader</gi>
                 that carries an attribute <att>type</att> with the value
@@ -3918,6 +3953,31 @@
 
           <!-- body -->
           <elementSpec ident="body" module="textstructure" mode="change">
+            <!-- The language of the play should be declared
+                 can be tested with:
+                  - tst000030: WRONG - no language declared
+                  - tst000031: OK - @xml:lang on <text>
+                  - tst000032: OK - <langUsage> in <profileDesc>
+            -->
+            <constraintSpec ident="play_language" scheme="schematron"
+                            mode="add" corresp="#section-play-language">
+              <desc>
+                The language of a play should be declared, either with
+                <att>xml:lang</att> on <gi>body</gi> or one of its ancestors
+                (preferably <gi>text</gi>), or with <gi>langUsage</gi> in the
+                <gi>profileDesc</gi>.
+              </desc>
+              <constraint>
+                <sch:rule context="/tei:TEI/tei:text/tei:body" role="warning">
+                  <sch:assert test="ancestor-or-self::*[@xml:lang]
+                                    or /tei:TEI/tei:teiHeader/tei:profileDesc/tei:langUsage/tei:language[@ident]">
+                    The language of the play is not declared. Add an @xml:lang
+                    attribute to &lt;text&gt; or declare the language with
+                    &lt;langUsage&gt; in &lt;profileDesc&gt;.
+                  </sch:assert>
+                </sch:rule>
+              </constraint>
+            </constraintSpec>
             <!-- There should be <sp> elements to be able to extract networks
                  can be tested with:
                   - tst000009: WRONG - There are no <sp> elements
@@ -6888,18 +6948,10 @@
                   </ab>
                 </remarks>
               </attDef>
-              <attDef ident="xml:lang" mode="change" usage="opt">
-                <remarks>
-                  <ab>
-                    Can encode the language of a corpus. Not the best idea in
-                    the world, but this is the way it is done.
-                  </ab>
-                </remarks>
-              </attDef>
             </attList>
             <exemplum source="https://dracor.org/id/ger000171">
               <egXML xmlns="http://www.tei-c.org/ns/Examples">
-                <TEI type="dracor" xml:id="ger000171" xml:lang="de">
+                <TEI type="dracor" xml:id="ger000171">
                   <!-- ... -->
                 </TEI>
               </egXML>
@@ -7295,9 +7347,11 @@
             </desc>
             <constraint>
               <sch:rule context="/" role="information" see="https://dracor.org/doc/odd#play_title">
+                <sch:let name="play_lang"
+                  value="(/tei:TEI/tei:text/tei:body/ancestor-or-self::*[@xml:lang][1]/@xml:lang, /tei:TEI/tei:teiHeader/tei:profileDesc/tei:langUsage/tei:language[1]/@ident)[1]"/>
                 <sch:let name="play_title"
-                  value="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title[not(@type = 'sub') and not(@xml:lang or ./ancestor::tei:TEI/@xml:lang = @xml:lang)]/normalize-space()"/>
-                <sch:report test="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title[not(@type = 'sub') and not(@xml:lang or ./ancestor::tei:TEI/@xml:lang = @xml:lang)]">
+                  value="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title[not(@type = 'sub') and (not(@xml:lang) or @xml:lang = $play_lang)]/normalize-space()"/>
+                <sch:report test="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title[not(@type = 'sub') and (not(@xml:lang) or @xml:lang = $play_lang)]">
                   Supported API feature: play_title [value:
                   <sch:value-of select="$play_title"/>]
                 </sch:report>
@@ -7316,7 +7370,9 @@
             </desc>
             <constraint>
               <sch:rule context="/" role="information" see="https://dracor.org/doc/odd#play_subtitle">
-                <sch:let name="play_subtitle" value="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title[@type = 'sub' and not(@xml:lang or ./ancestor::tei:TEI/@xml:lang = @xml:lang)]/normalize-space()"/>
+                <sch:let name="play_lang"
+                  value="(/tei:TEI/tei:text/tei:body/ancestor-or-self::*[@xml:lang][1]/@xml:lang, /tei:TEI/tei:teiHeader/tei:profileDesc/tei:langUsage/tei:language[1]/@ident)[1]"/>
+                <sch:let name="play_subtitle" value="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title[@type = 'sub' and (not(@xml:lang) or @xml:lang = $play_lang)]/normalize-space()"/>
                 <sch:report test="tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title[@type='sub']">
                   Supported API feature: play_subtitle [value:
                   <sch:value-of select="$play_subtitle"/>]
