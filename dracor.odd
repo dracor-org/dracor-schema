@@ -1693,18 +1693,20 @@
               <head>Genre</head>
               <p>
                 Within <gi>textClass</gi> in the <gi>profileDesc</gi> the genre
-                of the drama can be specified. Two kinds of information can be
-                given: a normalised genre classification in <gi>classCode</gi>
-                and genre designations as attested in the source or in the
-                literature in <gi>term</gi> elements in <gi>keywords</gi>.
+                of the drama can be specified. The essential information is the
+                normalised genre classification in <gi>classCode</gi>:
                 <egXML xmlns="http://www.tei-c.org/ns/Examples">
                   <textClass>
-                    <keywords>
-                      <term type="genreTitle">Trauerspiel</term>
-                    </keywords>
                     <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode> <!-- Tragedy -->
                   </textClass>
                 </egXML>
+              </p>
+              <p>
+                Genre designations as attested in the source or in the
+                literature can optionally be added in <gi>term</gi> elements
+                in <gi>keywords</gi> (see
+                <ref target="#section-genre-designations">Genre
+                Designations</ref>). They are not evaluated by the API.
               </p>
 
               <div xml:id="section-genre-purpose">
@@ -1782,9 +1784,6 @@
                   <gi>classCode</gi> elements does not matter.
                   <egXML xmlns="http://www.tei-c.org/ns/Examples">
                     <textClass>
-                      <keywords>
-                        <term type="genreTitle">Comédie-ballet</term>
-                      </keywords>
                       <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode> <!-- Comedy -->
                       <classCode scheme="http://www.wikidata.org/entity/">Q131084</classCode> <!-- Libretto -->
                     </textClass>
@@ -1808,17 +1807,28 @@
               <div xml:id="section-genre-designations">
                 <head>Genre Designations</head>
                 <p>
-                  The <gi>term</gi> elements with <att>type</att>
-                  <val>genreTitle</val> in <gi>keywords</gi> record genre
-                  designations as they are attested, preferably in their
-                  original wording, e.g. the term used in the subtitle of the
-                  play. Genre terminology is historically and culturally
-                  specific, so a designation does not need to be a translation
-                  of the normalised genre in <gi>classCode</gi> and may well
-                  differ from it. There can be any number of such
-                  <gi>term</gi> elements. The optional <att>ref</att>
-                  attribute can link a designation to the corresponding concept
-                  on Wikidata.
+                  The <gi>keywords</gi> element is <emph>optional</emph> and
+                  is not evaluated by the API. In particular, it is not
+                  necessary to repeat the label of the normalised genre as a
+                  <gi>term</gi> (e.g. <q>Tragedy</q> alongside
+                  <val>Q80930</val>), since the label can be derived from the
+                  code. Many existing files contain such terms; they remain
+                  valid but should not be taken as a model. Unless corpus
+                  maintainers have a specific reason to record genre
+                  designations, <gi>keywords</gi> should be omitted.
+                </p>
+                <p>
+                  If genre designations are recorded, the <gi>term</gi>
+                  elements with <att>type</att> <val>genreTitle</val> in
+                  <gi>keywords</gi> contain the designations as they are
+                  attested, preferably in their original wording, e.g. the
+                  term used in the subtitle of the play. Genre terminology is
+                  historically and culturally specific, so a designation does
+                  not need to be a translation of the normalised genre in
+                  <gi>classCode</gi> and may well differ from it. There can be
+                  any number of such <gi>term</gi> elements. The optional
+                  <att>ref</att> attribute can link a designation to the
+                  corresponding concept on Wikidata.
                 </p>
                 <p>
                   Codes from Wikidata that are not evaluated by the API can be
@@ -1826,12 +1836,12 @@
                   record a corpus-specific sub-genre:
                   <egXML xmlns="http://www.tei-c.org/ns/Examples">
                     <textClass>
+                      <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode> <!-- Comedy -->
+                      <classCode scheme="http://www.wikidata.org/entity/">Q134550525</classCode> <!-- sainete urbano (not evaluated by the API) -->
                       <keywords>
                         <term type="genreTitle">diálogo</term>
                         <term type="genreTitle" source="#originalSource" ref="http://www.wikidata.org/entity/Q134550525">sainete urbano</term>
                       </keywords>
-                      <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode> <!-- Comedy -->
-                      <classCode scheme="http://www.wikidata.org/entity/">Q134550525</classCode> <!-- sainete urbano (not evaluated by the API) -->
                     </textClass>
                   </egXML>
                 </p>
@@ -4600,9 +4610,6 @@
             <exemplum source="https://dracor.org/id/ger000442">
               <egXML xmlns="http://www.tei-c.org/ns/Examples">
                 <textClass>
-                  <keywords>
-                    <term type="genreTitle">Tragedy</term>
-                  </keywords>
                   <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode> <!-- Tragedy -->
                 </textClass>
               </egXML>
@@ -5631,18 +5638,6 @@
 
           <!-- keywords -->
           <elementSpec ident="keywords" module="header" mode="change">
-            <exemplum source="https://dracor.org/id/ger000389">
-              <egXML xmlns="http://www.tei-c.org/ns/Examples">
-                <keywords>
-                  <term type="genreTitle">Tragedy</term>
-                </keywords>
-              </egXML>
-              <ab>
-                Genre designation of the play
-                <ref target="https://dracor.org/id/ger000389">Laube:
-                Struensee</ref>.
-              </ab>
-            </exemplum>
             <exemplum source="https://dracor.org/id/ar000019">
               <egXML xmlns="http://www.tei-c.org/ns/Examples">
                 <keywords>
@@ -5658,6 +5653,17 @@
                 Designations</ref>).
               </ab>
             </exemplum>
+            <remarks>
+              <p>
+                <gi>keywords</gi> is optional and not evaluated by the API. It
+                should only be used for genre designations that corpus
+                maintainers have a specific reason to record, not to repeat
+                the label of the normalised genre given in
+                <gi>classCode</gi> (see
+                <ref target="#section-genre-designations">Genre
+                Designations</ref>).
+              </p>
+            </remarks>
           </elementSpec>
 
           <!-- ##### -->

@@ -56,14 +56,14 @@
         </listPerson>
       </particDesc>
       <textClass>
+        <classCode scheme="http://www.wikidata.org/entity/">Q131084</classCode> <!-- Libretto -->
+        <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode> <!-- Tragedy -->
+        <classCode scheme="http://www.wikidata.org/entity/">Q1344</classCode> <!-- opera (not evaluated by the API) -->
         <keywords>
           <term type="genreTitle">A Tragedy</term>
           <term type="genreTitle" source="#originalSource" ref="http://www.wikidata.org/entity/Q1344">opera</term>
           <term type="genreTitle" resp="#dracor">Tragédie en musique</term>
         </keywords>
-        <classCode scheme="http://www.wikidata.org/entity/">Q131084</classCode> <!-- Libretto -->
-        <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode> <!-- Tragedy -->
-        <classCode scheme="http://www.wikidata.org/entity/">Q1344</classCode> <!-- opera (not evaluated by the API) -->
       </textClass>
     </profileDesc>
     <revisionDesc>

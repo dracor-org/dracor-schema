@@ -56,9 +56,6 @@
         </listPerson>
       </particDesc>
       <textClass>
-        <keywords>
-          <term type="genreTitle">A Tragedy</term>
-        </keywords>
         <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode> <!-- Tragedy -->
         <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode> <!-- Comedy -->
       </textClass>
