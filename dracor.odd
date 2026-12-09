@@ -1750,14 +1750,6 @@
             </div>
             <!-- Genre -->
           </div>
-
-          <div xml:id="section-revisionDesc">
-            <head><gi>revisionDesc</gi></head>
-            <p>
-              Lists revisions and revisers of the file. Update it after each
-              editing.
-            </p>
-          </div>
         </div>
 
         <div xml:id="section-standOff">
