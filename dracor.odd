@@ -279,7 +279,9 @@
           </egXML>
           <p>
             Furthermore, the <code>corpus.xml</code> should provide the title
-            of the corpus in <gi>titleStmt</gi>, a description of the corpus in
+            of the corpus and its editors in <gi>titleStmt</gi> (see
+            <ref target="#section-corpus-xml-editors">Editors and
+            Contributors</ref>), a description of the corpus in
             the <gi>projectDesc</gi> of the <gi>encodingDesc</gi>, and a
             <gi>licence</gi> with a <att>target</att> linking to the licence
             text. Schematron rules issue warnings if any of these are missing.
@@ -6975,7 +6977,9 @@
                 a description in <gi>projectDesc</gi> (Feature
                 <ref target="#corpus_description">corpus_description</ref>) and
                 a <gi>licence</gi> (Feature
-                <ref target="#corpus_licence">corpus_licence</ref>). The
+                <ref target="#corpus_licence">corpus_licence</ref>). It should
+                also name at least one <gi>editor</gi> maintaining the corpus.
+                The
                 <att>target</att> of the <gi>licence</gi> (Feature
                 <ref target="#corpus_licence_url">corpus_licence_url</ref>) is
                 checked by the general rule on <gi>licence</gi>.
@@ -6998,6 +7002,10 @@
                   <sch:assert test="tei:fileDesc/tei:publicationStmt/tei:availability/tei:licence[normalize-space()]">
                     The corpus.xml should name the licence of the corpus in a
                     &lt;licence&gt; element inside &lt;availability&gt;.
+                  </sch:assert>
+                  <sch:assert test="tei:fileDesc/tei:titleStmt/tei:editor[normalize-space()]">
+                    The corpus.xml should name the maintainers of the corpus in
+                    &lt;editor&gt; elements inside &lt;titleStmt&gt;.
                   </sch:assert>
                 </sch:rule>
               </constraint>

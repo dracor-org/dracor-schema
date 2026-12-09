@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   A corpus.xml with teiHeader root lacking recommended metadata. There should be
-  warnings for the empty title, the missing licence @target and the missing
-  projectDesc.
+  warnings for the empty title, the missing editor, the missing licence
+  @target and the missing projectDesc.
 -->
 <teiHeader xmlns="http://www.tei-c.org/ns/1.0">
   <fileDesc>
     <titleStmt>
       <!-- Warning: empty title -->
       <title/>
+      <!-- Warning: no editor -->
     </titleStmt>
     <publicationStmt>
       <publisher>DraCor</publisher>
