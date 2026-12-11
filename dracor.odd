@@ -390,6 +390,13 @@
               (e.g. the works of a single author or a particular genre). The
               terms can be accompanied by an explanation in prose.
             </p>
+            <p>
+              If the plays of a corpus carry genre information beyond the
+              normalised genre evaluated by the API, the criteria applied
+              should also be documented here (see
+              <ref target="#section-genre-sources">Sources of Genre
+              Designations</ref>).
+            </p>
             <egXML xmlns="http://www.tei-c.org/ns/Examples">
               <encodingDesc>
                 <projectDesc>
@@ -1686,67 +1693,208 @@
               <head>Genre</head>
               <p>
                 Within <gi>textClass</gi> in the <gi>profileDesc</gi> the genre
-                of the drama can be specified.
-              </p>
-              <p>
+                of the drama can be specified. The essential information is the
+                normalised genre classification in <gi>classCode</gi>:
                 <egXML xmlns="http://www.tei-c.org/ns/Examples">
                   <textClass>
-                    <keywords>
-                      <term type="genreTitle">Tragedy</term>
-                    </keywords>
-                    <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode>
+                    <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode> <!-- Tragedy -->
                   </textClass>
                 </egXML>
               </p>
               <p>
-                The content of the element <gi>term</gi> in the section
-                <gi>keywords</gi> is considered the human-readable label for the
-                classification contained in <gi>classCode</gi>. The value should
-                be the QID of the respective concept on Wikidata. The following
-                values are supported by the API (See also
-                <ref target="https://github.com/dracor-org/dracor-api/blob/9df15f727a210b9ff80bf32aaf3523926b3e8c8e/modules/config.xqm#L77-L83">Source
-                Code</ref>):
-                <list>
-                  <item>
-                    <label>
-                      <ref target="http://www.wikidata.org/entity/Q40831">Q40831</ref>
-                    </label>:
-                    <gloss>Comedy</gloss>
-                  </item>
-                  <item>
-                    <label>
-                      <ref target="http://www.wikidata.org/entity/Q80930">Q80930</ref>
-                    </label>:
-                    <gloss>Tragedy</gloss>
-                  </item>
-                  <item>
-                    <label>
-                      <ref target="http://www.wikidata.org/entity/Q131084">Q131084</ref>
-                    </label>:
-                    <gloss>Libretto</gloss>
-                  </item>
-                  <item>
-                    <label>
-                      <ref target="http://www.wikidata.org/entity/Q192881">Q192881</ref>
-                    </label>:
-                    <gloss>Tragicomedy</gloss>
-                  </item>
-                  <item>
-                    <label>
-                      <ref target="http://www.wikidata.org/entity/Q1050848">Q1050848</ref>
-                    </label>:
-                    <gloss>Satyr play</gloss>
-                  </item>
-                </list>
+                Genre designations as attested in the source or in the
+                literature can optionally be added in <gi>term</gi> elements
+                in <gi>keywords</gi> (see
+                <ref target="#section-genre-designations">Genre
+                Designations</ref>). They are not evaluated by the API.
               </p>
-              <p>
-                Genre information should only be supplied if there are some
-                indicators that a certain genre is applicable, e.g. a genre
-                term in the subtitle or some other text on the title page in the
-                source. See also the discussion in this
-                <ref target="https://github.com/dracor-org/dracor-schema/issues/74">issue</ref>
-                on GitHub.
-              </p>
+
+              <div xml:id="section-genre-purpose">
+                <head>Purpose and API Support</head>
+                <p>
+                  From the perspective of the DraCor API the main purpose of
+                  the genre markup is to provide a <emph>normalised
+                  genre</emph> (see
+                  <ref target="#play_genre_normalized">Play Genre
+                  Normalised</ref>) and to indicate whether a play is a
+                  libretto (see <ref target="#play_is_libretto">Play is
+                  Libretto</ref>). This coarse classification allows, for
+                  instance, to compare comedies and tragedies in quantitative
+                  analyses or to exclude libretti from a sample.
+                </p>
+                <p>
+                  The API only evaluates <gi>classCode</gi> elements with a
+                  <att>scheme</att> of
+                  <val>http://www.wikidata.org/entity/</val> and one of the
+                  following Wikidata IDs (see also
+                  <ref target="https://github.com/dracor-org/dracor-api/blob/9df15f727a210b9ff80bf32aaf3523926b3e8c8e/modules/config.xqm#L77-L83">Source
+                  Code</ref>):
+                  <list>
+                    <item>
+                      <label>
+                        <ref target="http://www.wikidata.org/entity/Q40831">Q40831</ref>
+                      </label>:
+                      <gloss>Comedy</gloss>
+                    </item>
+                    <item>
+                      <label>
+                        <ref target="http://www.wikidata.org/entity/Q80930">Q80930</ref>
+                      </label>:
+                      <gloss>Tragedy</gloss>
+                    </item>
+                    <item>
+                      <label>
+                        <ref target="http://www.wikidata.org/entity/Q192881">Q192881</ref>
+                      </label>:
+                      <gloss>Tragicomedy</gloss>
+                    </item>
+                    <item>
+                      <label>
+                        <ref target="http://www.wikidata.org/entity/Q1050848">Q1050848</ref>
+                      </label>:
+                      <gloss>Satyr play</gloss>
+                    </item>
+                    <item>
+                      <label>
+                        <ref target="http://www.wikidata.org/entity/Q131084">Q131084</ref>
+                      </label>:
+                      <gloss>Libretto</gloss>
+                    </item>
+                  </list>
+                </p>
+                <p>
+                  Corpus maintainers are free to add further genre information,
+                  e.g. additional <gi>term</gi> elements or more fine-grained
+                  classification codes. They should, however, document the
+                  criteria applied (see
+                  <ref target="#section-genre-sources">Sources of Genre
+                  Designations</ref>) and should not expect any support by the
+                  API beyond the normalised genre and the libretto flag.
+                </p>
+              </div>
+
+              <div xml:id="section-genre-normalized">
+                <head>Normalised Genre</head>
+                <p>
+                  A play should be assigned <emph>at most one</emph> of the
+                  genre codes for Comedy, Tragedy, Tragicomedy or Satyr play. If
+                  more than one is given, only the first one is used as the
+                  normalised genre. The code for Libretto can be added in
+                  addition to a genre code; the order of the
+                  <gi>classCode</gi> elements does not matter.
+                  <egXML xmlns="http://www.tei-c.org/ns/Examples">
+                    <textClass>
+                      <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode> <!-- Comedy -->
+                      <classCode scheme="http://www.wikidata.org/entity/">Q131084</classCode> <!-- Libretto -->
+                    </textClass>
+                  </egXML>
+                </p>
+                <p>
+                  A normalised genre should only be supplied if there are some
+                  indicators that it is applicable, e.g. a genre term in the
+                  subtitle or some other text on the title page of the source,
+                  or an established assessment in the literature. Otherwise
+                  the <gi>classCode</gi> should be omitted. Genre designations
+                  can also be used ironically or satirically (e.g. a satire
+                  subtitled “Tragedy”). In such cases it is up to the encoder
+                  to decide whether a normalised genre applies; when in doubt,
+                  leave it out. See also the discussion in this
+                  <ref target="https://github.com/dracor-org/dracor-schema/issues/74">issue</ref>
+                  on GitHub.
+                </p>
+              </div>
+
+              <div xml:id="section-genre-designations">
+                <head>Genre Designations</head>
+                <p>
+                  The <gi>keywords</gi> element is <emph>optional</emph> and
+                  is not evaluated by the API. In particular, it is not
+                  necessary to repeat the label of the normalised genre as a
+                  <gi>term</gi> (e.g. <q>Tragedy</q> alongside
+                  <val>Q80930</val>), since the label can be derived from the
+                  code. Many existing files contain such terms; they remain
+                  valid but should not be taken as a model. Unless corpus
+                  maintainers have a specific reason to record genre
+                  designations, <gi>keywords</gi> should be omitted.
+                </p>
+                <p>
+                  If genre designations are recorded, the <gi>term</gi>
+                  elements with <att>type</att> <val>genreTitle</val> in
+                  <gi>keywords</gi> contain the designations as they are
+                  attested, preferably in their original wording, e.g. the
+                  term used in the subtitle of the play. Genre terminology is
+                  historically and culturally specific, so a designation does
+                  not need to be a translation of the normalised genre in
+                  <gi>classCode</gi> and may well differ from it. There can be
+                  any number of such <gi>term</gi> elements. The optional
+                  <att>ref</att> attribute can link a designation to the
+                  corresponding concept on Wikidata.
+                </p>
+                <p>
+                  Codes from Wikidata that are not evaluated by the API can be
+                  added as further <gi>classCode</gi> elements, e.g. to
+                  record a corpus-specific sub-genre:
+                  <egXML xmlns="http://www.tei-c.org/ns/Examples">
+                    <textClass>
+                      <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode> <!-- Comedy -->
+                      <classCode scheme="http://www.wikidata.org/entity/">Q134550525</classCode> <!-- sainete urbano (not evaluated by the API) -->
+                      <keywords>
+                        <term type="genreTitle">diálogo</term>
+                        <term type="genreTitle" source="#originalSource" ref="http://www.wikidata.org/entity/Q134550525">sainete urbano</term>
+                      </keywords>
+                    </textClass>
+                  </egXML>
+                </p>
+              </div>
+
+              <div xml:id="section-genre-sources">
+                <head>Sources of Genre Designations</head>
+                <p>
+                  It is often useful to indicate where a genre designation comes
+                  from. DraCor does not prescribe a particular convention for
+                  this, but suggests the following:
+                  <list>
+                    <item>
+                      A designation taken from the title or subtitle of the
+                      play itself needs no further indication. This is the
+                      default assumption for a <gi>term</gi> without a
+                      <att>source</att> attribute. (Pointing to the title
+                      explicitly would require an <att>xml:id</att> on the
+                      respective <gi>title</gi> element.)
+                    </item>
+                    <item>
+                      A designation taken from the source edition, e.g. from
+                      the title of an anthology, can point to the
+                      <gi>bibl</gi> of the original source in the
+                      <gi>sourceDesc</gi> using the <att>source</att>
+                      attribute.
+                      <egXML xmlns="http://www.tei-c.org/ns/Examples">
+                        <sourceDesc>
+                          <!-- ... -->
+                          <bibl type="originalSource" xml:id="originalSource">
+                            <!-- ... -->
+                          </bibl>
+                        </sourceDesc>
+                      </egXML>
+                    </item>
+                    <item>
+                      A designation taken from the secondary literature can
+                      point to a <gi>bibl</gi> in a <gi>listBibl</gi> in the
+                      <gi>sourceDesc</gi>. A designation assigned by the
+                      editors can be marked with the <att>resp</att>
+                      attribute.
+                    </item>
+                    <item>
+                      Criteria that apply to a whole corpus, e.g. the
+                      classification scheme used for corpus-specific
+                      sub-genres, should be described in the
+                      <gi>encodingDesc</gi> of the
+                      <ref target="#section-corpus-xml-strategy"><code>corpus.xml</code></ref>,
+                      for instance in a <gi>classDecl</gi>.
+                    </item>
+                  </list>
+                </p>
+              </div>
             </div>
             <!-- Genre -->
           </div>
@@ -4424,6 +4572,24 @@
             <content>
               <textNode/>
             </content>
+            <constraintSpec ident="genre_single_normalized" scheme="schematron"
+                            mode="add" corresp="#section-genre-normalized">
+              <desc>
+                A play should have at most one of the genre codes evaluated as
+                normalised genre by the API (Comedy, Tragedy, Tragicomedy,
+                Satyr play).
+              </desc>
+              <constraint>
+                <sch:rule context="tei:textClass/tei:classCode[@scheme = 'http://www.wikidata.org/entity/'][normalize-space() = ('Q40831', 'Q80930', 'Q192881', 'Q1050848')]"
+                          role="warning">
+                  <sch:report test="preceding-sibling::tei:classCode[@scheme = 'http://www.wikidata.org/entity/'][normalize-space() = ('Q40831', 'Q80930', 'Q192881', 'Q1050848')]">
+                    More than one normalised genre code is given. Only the first
+                    one is used as normalised genre, <sch:value-of select="normalize-space()"/>
+                    is ignored.
+                  </sch:report>
+                </sch:rule>
+              </constraint>
+            </constraintSpec>
             <attList>
               <!-- I set the usage of @scheme to required but leave the options open  -->
               <attDef ident="scheme" mode="change" usage="req">
@@ -4444,10 +4610,7 @@
             <exemplum source="https://dracor.org/id/ger000442">
               <egXML xmlns="http://www.tei-c.org/ns/Examples">
                 <textClass>
-                  <keywords>
-                    <term type="genreTitle">Tragedy</term>
-                  </keywords>
-                  <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode>
+                  <classCode scheme="http://www.wikidata.org/entity/">Q80930</classCode> <!-- Tragedy -->
                 </textClass>
               </egXML>
               <ab>
@@ -4458,7 +4621,7 @@
             </exemplum>
             <exemplum source="https://dracor.org/id/ger000150">
               <egXML xmlns="http://www.tei-c.org/ns/Examples">
-                <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode>
+                <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode> <!-- Comedy -->
               </egXML>
               <ab>
                 The play
@@ -4468,7 +4631,7 @@
             </exemplum>
             <exemplum source="https://dracor.org/id/ger000175">
               <egXML xmlns="http://www.tei-c.org/ns/Examples">
-                <classCode scheme="http://www.wikidata.org/entity/">Q131084</classCode>
+                <classCode scheme="http://www.wikidata.org/entity/">Q131084</classCode> <!-- Libretto -->
               </egXML>
               <ab>
                 The "libretto" to the opera
@@ -4479,7 +4642,9 @@
             <remarks>
               <p>
                 Classification of the genre of the play is done by re-using
-                Wikidata entities.
+                Wikidata entities. Only the codes listed in the section on
+                <ref target="#section-genre-purpose">genre</ref> are evaluated
+                by the API. Other codes are allowed but ignored.
               </p>
             </remarks>
           </elementSpec>
@@ -5473,18 +5638,32 @@
 
           <!-- keywords -->
           <elementSpec ident="keywords" module="header" mode="change">
-            <exemplum source="https://dracor.org/id/ger000389">
+            <exemplum source="https://dracor.org/id/ar000019">
               <egXML xmlns="http://www.tei-c.org/ns/Examples">
                 <keywords>
-                  <term type="genreTitle">Tragedy</term>
+                  <term type="genreTitle">diálogo</term>
+                  <term type="genreTitle" source="#originalSource">sainete urbano</term>
                 </keywords>
               </egXML>
               <ab>
-                Keywords used to classify the genre of the play
-                <ref target="https://dracor.org/id/ger000389">Laube:
-                Struensee</ref>.
+                Several genre designations as attested: “diálogo” from the
+                subtitle of the play, “sainete urbano” from the anthology
+                described in the original source (see
+                <ref target="#section-genre-sources">Sources of Genre
+                Designations</ref>).
               </ab>
             </exemplum>
+            <remarks>
+              <p>
+                <gi>keywords</gi> is optional and not evaluated by the API. It
+                should only be used for genre designations that corpus
+                maintainers have a specific reason to record, not to repeat
+                the label of the normalised genre given in
+                <gi>classCode</gi> (see
+                <ref target="#section-genre-designations">Genre
+                Designations</ref>).
+              </p>
+            </remarks>
           </elementSpec>
 
           <!-- ##### -->
