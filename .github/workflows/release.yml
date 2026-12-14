@@ -70,22 +70,29 @@ jobs:
         with:
           path: dist/
 
-  # Tells dracor-validate-action about the release, so that its "Update
-  # schemas" workflow opens a pull request. The repository_dispatch is sent
-  # with a token of the GitHub App "dracor-validate-action dispatch",
-  # which is installed on dracor-org/dracor-validate-action only and has the
-  # permission Contents: read and write (required for repository_dispatch).
-  # The App's client ID and private key are the variable
+  # Tells dracor-validate-action and dracor-oxygen-framework about the
+  # release, so that their "Update schema(s)" workflows open a pull request.
+  # The repository_dispatch is sent with a token of the GitHub App
+  # "dracor-validate-action dispatch", which must be installed on both
+  # repositories and has the permission Contents: read and write (required for
+  # repository_dispatch). The App's client ID and private key are the variable
   # VALIDATE_ACTION_APP_CLIENT_ID and the secret VALIDATE_ACTION_APP_PRIVATE_KEY
   # of the environment validate-action-dispatch, which only tags can use.
   # To rotate the key: generate a new private key in the App's settings,
   # replace the secret, then delete the old key there.
-  notify-validate-action:
+  notify-dependents:
     if: ${{ ! github.event.release.prerelease }}
     needs: build
     runs-on: ubuntu-latest
     environment: validate-action-dispatch
     permissions: {}
+    strategy:
+      # A failing notification must not cancel the others.
+      fail-fast: false
+      matrix:
+        repository:
+          - dracor-validate-action
+          - dracor-oxygen-framework
     steps:
       - name: Create App token
         id: app-token
@@ -94,15 +101,16 @@ jobs:
           client-id: ${{ vars.VALIDATE_ACTION_APP_CLIENT_ID }}
           private-key: ${{ secrets.VALIDATE_ACTION_APP_PRIVATE_KEY }}
           owner: dracor-org
-          repositories: dracor-validate-action
+          repositories: ${{ matrix.repository }}
           permission-contents: write
 
-      - name: Notify dracor-validate-action
+      - name: Notify ${{ matrix.repository }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPOSITORY: ${{ matrix.repository }}
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          gh api repos/dracor-org/dracor-validate-action/dispatches \
+          gh api "repos/dracor-org/$REPOSITORY/dispatches" \
             -f event_type=dracor-schema-released \
             -f "client_payload[tag]=$TAG"
 
