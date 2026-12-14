@@ -70,14 +70,41 @@ jobs:
         with:
           path: dist/
 
+  # Tells dracor-validate-action about the release, so that its "Update
+  # schemas" workflow opens a pull request. The repository_dispatch is sent
+  # with a token of the GitHub App "dracor-validate-action dispatch",
+  # which is installed on dracor-org/dracor-validate-action only and has the
+  # permission Contents: read and write (required for repository_dispatch).
+  # The App's client ID and private key are the variable
+  # VALIDATE_ACTION_APP_CLIENT_ID and the secret VALIDATE_ACTION_APP_PRIVATE_KEY
+  # of the environment validate-action-dispatch, which only tags can use.
+  # To rotate the key: generate a new private key in the App's settings,
+  # replace the secret, then delete the old key there.
+  notify-validate-action:
+    if: ${{ ! github.event.release.prerelease }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment: validate-action-dispatch
+    permissions: {}
+    steps:
+      - name: Create App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.VALIDATE_ACTION_APP_CLIENT_ID }}
+          private-key: ${{ secrets.VALIDATE_ACTION_APP_PRIVATE_KEY }}
+          owner: dracor-org
+          repositories: dracor-validate-action
+          permission-contents: write
+
       - name: Notify dracor-validate-action
-        if: ${{ ! github.event.release.prerelease }}
         env:
-          GH_TOKEN: ${{ secrets.VALIDATE_ACTION_DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          TAG: ${{ github.event.release.tag_name }}
         run: |
           gh api repos/dracor-org/dracor-validate-action/dispatches \
             -f event_type=dracor-schema-released \
-            -f 'client_payload[tag]=${{ github.event.release.tag_name }}'
+            -f "client_payload[tag]=$TAG"
 
   # Each server has a GitHub environment with its own DEPLOY_KEY. dev needs an
   # approval (see deploy-key.sh in dracor-org-deployment); staging and
